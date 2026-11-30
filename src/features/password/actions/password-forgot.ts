@@ -27,14 +27,15 @@ export const passwordForgot = async (
       where: { email },
     });
 
-    if (!user) {
-      return toActionState("ERROR", "Incorrect email", formData);
+    if (user) {
+      await inngest.send(passwordResetRequested.create({ userId: user.id }));
     }
-
-    await inngest.send(passwordResetRequested.create({ userId: user.id }));
   } catch (error) {
     return fromErrorToActionState(error, formData);
   }
 
-  return toActionState("SUCCESS", "Check your email for a reset link");
+  return toActionState(
+    "SUCCESS",
+    "If an account with this email exists, you will receive a reset link"
+  );
 };
