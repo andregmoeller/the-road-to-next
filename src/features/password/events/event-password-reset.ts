@@ -9,7 +9,11 @@ export const passwordResetRequested = eventType("app/password.password-reset", {
 });
 
 export const passwordResetEvent = inngest.createFunction(
-  { id: "password-reset", triggers: [passwordResetRequested] },
+  {
+    id: "password-reset",
+    triggers: [passwordResetRequested],
+    rateLimit: { key: "event.data.userId", limit: 1, period: "5m" },
+  },
   async ({ event }) => {
     const { userId } = event.data;
 
