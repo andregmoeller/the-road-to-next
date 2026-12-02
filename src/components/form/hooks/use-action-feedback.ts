@@ -15,10 +15,11 @@ const useActionFeedback = (
   options: UseActionFeedbackOptions
 ) => {
   const prevTimestamp = useRef(actionState.timestamp);
-  const isUpdate = prevTimestamp.current !== actionState.timestamp;
 
   useEffect(() => {
-    if (!isUpdate) return;
+    if (prevTimestamp.current === actionState.timestamp) return;
+
+    prevTimestamp.current = actionState.timestamp;
 
     if (actionState.status === "SUCCESS") {
       options.onSuccess?.({ actionState });
@@ -27,9 +28,7 @@ const useActionFeedback = (
     if (actionState.status === "ERROR") {
       options.onError?.({ actionState });
     }
-
-    prevTimestamp.current = actionState.timestamp;
-  }, [isUpdate, actionState, options]);
+  }, [actionState, options]);
 };
 
 export { useActionFeedback };
