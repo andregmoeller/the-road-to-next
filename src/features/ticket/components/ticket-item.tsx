@@ -20,7 +20,6 @@ import { toCurrencyFromCent } from "@/utils/currency";
 import { TICKET_ICONS } from "../constants";
 import { TicketWithMetadata } from "../types";
 import { TicketMoreMenu } from "./ticket-more-menu";
-import { Comments } from "@/features/comment/components/comments";
 
 type TicketItemProps = {
   ticket: TicketWithMetadata;

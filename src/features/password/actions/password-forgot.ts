@@ -6,8 +6,8 @@ import {
   fromErrorToActionState,
   toActionState,
 } from "@/components/form/utils/to-action-state";
-import { prisma } from "@/lib/prisma";
 import { inngest } from "@/lib/inngest";
+import { prisma } from "@/lib/prisma";
 import { passwordResetRequested } from "../events/event-password-reset";
 
 const passwordForgotSchema = z.object({

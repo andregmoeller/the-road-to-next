@@ -1,6 +1,5 @@
 "use client";
 
-import { useQueryStates } from "nuqs";
 import {
   Select,
   SelectContent,
@@ -8,7 +7,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
-import { sortOptions, sortParser } from "@/features/ticket/search-params";
 
 export type SortSelectOption = {
   sortKey: string;
@@ -28,8 +26,6 @@ type SortSelectProps = {
 };
 
 const SortSelect = ({ value, onChange, options }: SortSelectProps) => {
-  const [sort, setSort] = useQueryStates(sortParser, sortOptions);
-
   const handleSort = (compositeKey: string) => {
     const [sortKey, sortValue] = compositeKey.split("_");
 

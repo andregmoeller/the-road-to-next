@@ -2,9 +2,9 @@ import { Placeholder } from "@/components/placeholder";
 import { getTickets } from "@/features/ticket/queries/get-tickets";
 import { ParsedSearchParams } from "../search-params";
 import { TicketItem } from "./ticket-item";
-import { TicketSortSelect } from "./ticket-sort-select";
-import { TicketSearchInput } from "./ticket-search-input";
 import { TicketPagination } from "./ticket-pagination";
+import { TicketSearchInput } from "./ticket-search-input";
+import { TicketSortSelect } from "./ticket-sort-select";
 
 type TicketListProps = {
   userId?: string;

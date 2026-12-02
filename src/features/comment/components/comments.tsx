@@ -1,16 +1,16 @@
 "use client";
 
+import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { useInView } from "react-intersection-observer";
 import { CardCompact } from "@/components/card-compact";
-import { CommentItem } from "./comment-item";
+import { Skeleton } from "@/components/ui/skeleton";
+import { PaginatedData } from "@/types/pagination";
+import { getComments } from "../queries/get-comments";
+import { CommentWithMetadata } from "../types";
 import { CommentCreateForm } from "./comment-create-form";
 import { CommentDeleteButton } from "./comment-delete-button";
-import { CommentWithMetadata } from "../types";
-import { getComments } from "../queries/get-comments";
-import { PaginatedData } from "@/types/pagination";
-import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
-import { useInView } from "react-intersection-observer";
-import { useEffect } from "react";
-import { Skeleton } from "@/components/ui/skeleton";
+import { CommentItem } from "./comment-item";
 
 type CommentsProps = {
   ticketId: string;
@@ -39,8 +39,6 @@ const Comments = ({ ticketId, paginatedComments }: CommentsProps) => {
     });
 
   const comments = data.pages.flatMap((page) => page.list);
-
-  const handleMore = () => fetchNextPage();
 
   const queryClient = useQueryClient();
   const handleCreateComment = () => queryClient.invalidateQueries({ queryKey });

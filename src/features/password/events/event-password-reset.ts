@@ -1,8 +1,8 @@
+import { eventType, NonRetriableError, staticSchema } from "inngest";
 import { inngest } from "@/lib/inngest";
 import { prisma } from "@/lib/prisma";
 import { sendEmailPasswordReset } from "../emails/send-email-password-reset";
 import { generatePasswordResetLink } from "../utils/generate-password-reset-link";
-import { eventType, NonRetriableError, staticSchema } from "inngest";
 
 export const passwordResetRequested = eventType("app/password.password-reset", {
   schema: staticSchema<{ userId: string }>(),
