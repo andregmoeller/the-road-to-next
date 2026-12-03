@@ -1,9 +1,4 @@
 {
   "ignore": ["src/components/ui/**"],
-  "ignoreDependencies": [
-    "eslint-config-next",
-    "eslint-config-prettier",
-    "tailwindcss",
-    "tw-animate-css"
-  ]
+  "ignoreDependencies": ["@react-email/ui", "baseline-browser-mapping"]
 }
