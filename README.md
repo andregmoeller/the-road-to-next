@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Road to Next
 
-## Getting Started
+This project was built alongside the course
+[The Road to Next](https://www.road-to-next.com/).
 
-First, run the development server:
+The application lets users create, manage and comment on tickets.
+A ticket can carry a bounty for whoever resolves it.
+
+The implementation differs from the course in some places, mainly
+because it uses newer versions of the libraries and frameworks.
+
+## Prerequisites
+
+- Node.js 22 or newer
+- npm 11 (at least 11.6.1)
+- PostgreSQL with two connection URLs:
+  - `DATABASE_URL`: connection through a connection pooler, used by
+    the application
+  - `DIRECT_URL`: direct database connection, used for migrations and
+    the seed script
+- A [Resend](https://resend.com/) account for sending emails
+
+## Setting up the local development environment
+
+Create the configuration file and fill in the required environment
+variables:
+
+```bash
+cp .example.env .env
+```
+
+Keep `INNGEST_DEV=1` for local development. It makes the application
+talk to the local Inngest Dev Server instead of Inngest Cloud.
+
+Install the dependencies and run the database migrations:
+
+```bash
+npm install
+npm run db:migrate
+```
+
+`npm install` generates the Prisma Client automatically. `npm update`
+does not. After updating dependencies, run `npx prisma generate`,
+otherwise the build can fail.
+
+Finally, create the sample data:
+
+```bash
+npm run db:seed
+```
+
+**Warning:** The seed script deletes all existing users, sessions,
+tickets and comments before it creates the sample data. It runs
+against the database that `DIRECT_URL` points to. Use it only for
+development and test environments.
+
+## Local development
+
+Start the following processes in separate terminals, in this order:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx inngest-cli@latest dev
+npm run email
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Service                  | URL                   |
+| ------------------------ | --------------------- |
+| Application              | http://localhost:3000 |
+| Inngest Dev Server       | http://localhost:8288 |
+| Email preview (optional) | http://localhost:3001 |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The Inngest Dev Server is required, not optional. Password reset
+emails are sent by a background function, and the application hands
+the request over to Inngest. Without the Dev Server, "Forgot
+password" fails.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The email preview uses port 3001 because the application already
+occupies port 3000. Start the application first.
 
-## Learn More
+## Sample data
 
-To learn more about Next.js, take a look at the following resources:
+`npm run db:seed` creates sample tickets, comments and the following
+user accounts:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Email             | Password     |
+| ----------------- | ------------ |
+| `admin@admin.com` | `adminadmin` |
+| `user@user.com`   | `useruser`   |
