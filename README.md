@@ -11,7 +11,7 @@ because it uses newer versions of the libraries and frameworks.
 
 ## Prerequisites
 
-- Node.js 22 or newer
+- Node.js 24 or newer
 - npm 11 (at least 11.6.1)
 - PostgreSQL with two connection URLs:
   - `DATABASE_URL`: connection through a connection pooler, used by
