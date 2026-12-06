@@ -1,10 +1,13 @@
 export const getBaseUrl = () => {
-  const environment = process.env.NODE_ENV;
+  if (process.env.NODE_ENV === "development") {
+    return "http://localhost:3000";
+  }
 
-  const baseUrl =
-    environment === "development"
-      ? "http://localhost:3000"
-      : `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`;
+  const productionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
-  return baseUrl;
+  if (!productionUrl) {
+    throw new Error("VERCEL_PROJECT_PRODUCTION_URL is not set");
+  }
+
+  return `https://${productionUrl}`;
 };
