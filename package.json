@@ -72,7 +72,7 @@
     "@next/bundle-analyzer": "^16.1.1",
     "@react-email/ui": "6.11.17",
     "@tailwindcss/postcss": "^4",
-    "@types/big.js": "^6.2.2",
+    "@types/big.js": "^7.0.0",
     "@types/node": "^25",
     "@types/react": "^19",
     "@types/react-dom": "^19",
