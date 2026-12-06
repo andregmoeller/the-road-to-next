@@ -1,8 +1,5 @@
-import { sha256 } from "@oslojs/crypto/sha2";
-import {
-  encodeBase32LowerCaseNoPadding,
-  encodeHexLowerCase,
-} from "@oslojs/encoding";
+import { encodeBase32LowerCaseNoPadding } from "@oslojs/encoding";
+import { createHash } from "node:crypto";
 
 export const generateRandomToken = () => {
   const bytes = new Uint8Array(20);
@@ -11,5 +8,5 @@ export const generateRandomToken = () => {
 };
 
 export const hashToken = (token: string) => {
-  return encodeHexLowerCase(sha256(new TextEncoder().encode(token)));
+  return createHash("sha256").update(token).digest("hex");
 };
