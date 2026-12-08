@@ -15,11 +15,13 @@ const usersData = [
   {
     username: "admin",
     email: "admin@admin.com",
+    emailVerified: true,
     password: "adminadmin",
   },
   {
     username: "user",
     email: "user@user.com",
+    emailVerified: true,
     password: "useruser",
   },
 ];
