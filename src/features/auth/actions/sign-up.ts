@@ -11,7 +11,7 @@ import {
 import { hashPassword } from "@/features/password/utils/hash-and-verify";
 import { createSession } from "@/lib/lucia";
 import { prisma } from "@/lib/prisma";
-import { ticketsPath } from "@/paths";
+import { emailVerificationPath } from "@/paths";
 import { generateRandomToken } from "@/utils/crypto";
 import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
 import { setSessionCookie } from "../utils/session-cookie";
@@ -81,5 +81,5 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
     return fromErrorToActionState(error, formData);
   }
 
-  redirect(ticketsPath());
+  redirect(emailVerificationPath());
 };
