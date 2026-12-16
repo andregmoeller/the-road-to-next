@@ -7,21 +7,17 @@ export const generateEmailVerificationCode = async (
   userId: string,
   email: string
 ) => {
-  await prisma.emailVerificationToken.deleteMany({
-    where: {
-      userId,
-    },
-  });
-
   const code = generateRandomCode();
+  const data = {
+    email,
+    codeHash: hashToken(code),
+    expiresAt: new Date(Date.now() + EMAIL_VERIFICATION_TOKEN_LIFETIME_MS),
+  };
 
-  await prisma.emailVerificationToken.create({
-    data: {
-      userId,
-      email,
-      codeHash: hashToken(code),
-      expiresAt: new Date(Date.now() + EMAIL_VERIFICATION_TOKEN_LIFETIME_MS),
-    },
+  await prisma.emailVerificationToken.upsert({
+    where: { userId },
+    update: { ...data, attempts: 0 },
+    create: { ...data, userId },
   });
 
   return code;

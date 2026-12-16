@@ -28,12 +28,11 @@ model Comment {
 model EmailVerificationToken {
   id        String   @id @default(cuid())
   codeHash  String
+  attempts  Int      @default(0)
   expiresAt DateTime
   email     String
-  userId    String
+  userId    String   @unique
   user      User     @relation(references: [id], fields: [userId], onDelete: Cascade)
-
-  @@index([userId])
 }
 
 model PasswordResetToken {
@@ -77,14 +76,14 @@ enum TicketStatus {
 }
 
 model User {
-  id                      String                   @id @default(cuid())
-  username                String                   @unique
-  email                   String                   @unique
-  emailVerificationTokens EmailVerificationToken[]
-  emailVerified           Boolean                  @default(false)
-  passwordHash            String
-  passwordResetTokens     PasswordResetToken[]
-  sessions                Session[]
-  tickets                 Ticket[]
-  comments                Comment[]
+  id                     String                  @id @default(cuid())
+  username               String                  @unique
+  email                  String                  @unique
+  emailVerificationToken EmailVerificationToken?
+  emailVerified          Boolean                 @default(false)
+  passwordHash           String
+  passwordResetTokens    PasswordResetToken[]
+  sessions               Session[]
+  tickets                Ticket[]
+  comments               Comment[]
 }

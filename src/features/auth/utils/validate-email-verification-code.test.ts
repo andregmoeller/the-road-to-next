@@ -46,6 +46,30 @@ describe("validateEmailVerificationCode", () => {
     expect(await countTokens()).toBe(1);
   });
 
+  it("accepts the correct code on the fifth attempt", async () => {
+    const user = await createUserWithToken(inMinutes(15));
+
+    for (let i = 0; i < 4; i++) {
+      await validateEmailVerificationCode(user.id, EMAIL, "XXXXXXXX");
+    }
+
+    expect(await validateEmailVerificationCode(user.id, EMAIL, CODE)).toBe(
+      true
+    );
+  });
+
+  it("rejects the correct code after five failed attempts", async () => {
+    const user = await createUserWithToken(inMinutes(15));
+
+    for (let i = 0; i < 5; i++) {
+      await validateEmailVerificationCode(user.id, EMAIL, "XXXXXXXX");
+    }
+
+    expect(await validateEmailVerificationCode(user.id, EMAIL, CODE)).toBe(
+      false
+    );
+  });
+
   it("rejects an expired code and consumes the token", async () => {
     const user = await createUserWithToken(inMinutes(-1));
 

@@ -1,16 +1,18 @@
 import { prisma } from "@/lib/prisma";
 import { hashToken } from "@/utils/crypto";
 
+const MAX_ATTEMPTS = 5;
+
 export const validateEmailVerificationCode = async (
   userId: string,
   email: string,
   code: string
 ) => {
-  const emailVerificationToken = await prisma.emailVerificationToken.findFirst({
-    where: {
-      userId,
-    },
-  });
+  const [emailVerificationToken] =
+    await prisma.emailVerificationToken.updateManyAndReturn({
+      where: { userId, attempts: { lt: MAX_ATTEMPTS } },
+      data: { attempts: { increment: 1 } },
+    });
 
   if (
     !emailVerificationToken ||
