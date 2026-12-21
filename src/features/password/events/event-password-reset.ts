@@ -1,4 +1,5 @@
 import { eventType, NonRetriableError, staticSchema } from "inngest";
+import { assertEmailSent } from "@/lib/assert-email-sent";
 import { inngest } from "@/lib/inngest";
 import { prisma } from "@/lib/prisma";
 import { sendEmailPasswordReset } from "../emails/send-email-password-reset";
@@ -33,18 +34,7 @@ export const passwordResetEvent = inngest.createFunction(
       passwordResetLink
     );
 
-    if (result.error) {
-      const { name, message, statusCode } = result.error;
-      const text = `${name}: ${message}`;
-
-      const isPermanent =
-        statusCode !== null &&
-        statusCode >= 400 &&
-        statusCode < 500 &&
-        statusCode !== 429;
-
-      throw isPermanent ? new NonRetriableError(text) : new Error(text);
-    }
+    assertEmailSent(result);
 
     return { event, body: result };
   }
