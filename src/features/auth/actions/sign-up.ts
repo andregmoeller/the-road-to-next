@@ -9,11 +9,12 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state";
 import { hashPassword } from "@/features/password/utils/hash-and-verify";
+import { inngest } from "@/lib/inngest";
 import { createSession } from "@/lib/lucia";
 import { prisma } from "@/lib/prisma";
 import { emailVerificationPath } from "@/paths";
 import { generateRandomToken } from "@/utils/crypto";
-import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
+import { emailVerificationRequested } from "../events/event-email-verification";
 import { setSessionCookie } from "../utils/session-cookie";
 
 const signUpSchema = z
@@ -56,16 +57,18 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
       },
     });
 
-    const verificationCode = await generateEmailVerificationCode(
-      user.id,
-      email
-    );
-    console.log(verificationCode);
-
     const sessionToken = generateRandomToken();
     const session = await createSession(sessionToken, user.id);
 
     await setSessionCookie(sessionToken, session.expiresAt);
+
+    try {
+      await inngest.send(
+        emailVerificationRequested.create({ userId: user.id })
+      );
+    } catch (error) {
+      console.error("Failed to queue the verification email", error);
+    }
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
