@@ -1,4 +1,4 @@
 {
   "ignore": ["src/components/ui/**"],
-  "ignoreDependencies": ["@react-email/ui", "baseline-browser-mapping"]
+  "ignoreDependencies": ["baseline-browser-mapping"]
 }
