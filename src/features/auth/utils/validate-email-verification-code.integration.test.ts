@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { prisma } from "@/lib/prisma";
 import { hashToken } from "@/utils/crypto";
 import { validateEmailVerificationCode } from "./validate-email-verification-code";
@@ -24,10 +24,6 @@ const inMinutes = (minutes: number) =>
 const countTokens = () => prisma.emailVerificationToken.count();
 
 describe("validateEmailVerificationCode", () => {
-  beforeEach(async () => {
-    await prisma.user.deleteMany();
-  });
-
   it("accepts the correct code and consumes the token", async () => {
     const user = await createUserWithToken(inMinutes(15));
 

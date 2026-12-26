@@ -23,6 +23,7 @@ export default defineConfig({
           name: "integration",
           include: ["src/**/*.integration.test.ts"],
           fileParallelism: false,
+          globalSetup: ["./src/test/global-setup.ts"],
           setupFiles: ["./src/test/setup.ts"],
           env: {
             DATABASE_URL:

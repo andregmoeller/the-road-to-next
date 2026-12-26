@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { prisma } from "@/lib/prisma";
 import { hashToken } from "@/utils/crypto";
 import { generateEmailVerificationCode } from "./generate-email-verification-code";
@@ -15,10 +15,6 @@ const findToken = (userId: string) =>
   prisma.emailVerificationToken.findUniqueOrThrow({ where: { userId } });
 
 describe("generateEmailVerificationCode", () => {
-  beforeEach(async () => {
-    await prisma.user.deleteMany();
-  });
-
   it("stores a token for the returned code", async () => {
     const user = await createUser();
 

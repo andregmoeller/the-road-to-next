@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { prisma } from "@/lib/prisma";
 import { canResendVerificationEmail } from "./can-resend-verification-email";
 
@@ -28,10 +28,6 @@ const createUserWithToken = async (secondsAgo: number) => {
 };
 
 describe("canResendVerificationEmail", () => {
-  beforeEach(async () => {
-    await prisma.user.deleteMany();
-  });
-
   it("allows a resend when the user has no token", async () => {
     const user = await createUser();
 
