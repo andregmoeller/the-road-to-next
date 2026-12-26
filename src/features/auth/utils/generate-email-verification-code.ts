@@ -11,6 +11,7 @@ export const generateEmailVerificationCode = async (
   const data = {
     email,
     codeHash: hashToken(code),
+    createdAt: new Date(),
     expiresAt: new Date(Date.now() + EMAIL_VERIFICATION_TOKEN_LIFETIME_MS),
   };
 

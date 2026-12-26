@@ -28,6 +28,7 @@ model Comment {
 model EmailVerificationToken {
   id        String   @id @default(cuid())
   codeHash  String
+  createdAt DateTime @default(now())
   attempts  Int      @default(0)
   expiresAt DateTime
   email     String

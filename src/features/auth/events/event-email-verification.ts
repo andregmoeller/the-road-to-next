@@ -16,6 +16,7 @@ export const emailVerificationEvent = inngest.createFunction(
   {
     id: "email-verification",
     triggers: [emailVerificationRequested],
+    rateLimit: { key: "event.data.userId", limit: 1, period: "1m" },
   },
   async ({ event }) => {
     const { userId } = event.data;
