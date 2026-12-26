@@ -18,6 +18,7 @@ because it uses newer versions of the libraries and frameworks.
     the application
   - `DIRECT_URL`: direct database connection, used for migrations and
     the seed script
+- [Docker](https://www.docker.com/) _(required for the test database)_
 - A [Resend](https://resend.com/) account for sending emails
 
 ## Setting up the local development environment
@@ -87,3 +88,30 @@ user accounts:
 | ----------------- | ------------ |
 | `admin@admin.com` | `adminadmin` |
 | `user@user.com`   | `useruser`   |
+
+## Tests
+
+- **Unit tests** – do not require a database:
+  ```bash
+  npm run test:unit
+  ```
+- **Start the test database** – starts the database in Docker on port
+  `5433` and applies the migrations:
+  ```bash
+  npm run test:db:up
+  ```
+- **Full test suite** – runs all tests _(requires the test database
+  to be running)_:
+  ```bash
+  npm test
+  ```
+- **Stop the test database** – shuts down the container and removes
+  it:
+  ```bash
+  npm run test:db:down
+  ```
+
+> [!NOTE]
+> The test database runs entirely in memory. After every container
+> restart (including after `test:db:down`), the data and schema are
+> lost—simply run `npm run test:db:up` again before running the tests.
