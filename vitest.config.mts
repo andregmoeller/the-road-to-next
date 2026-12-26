@@ -8,12 +8,28 @@ export default defineConfig({
     },
   },
   test: {
-    environment: "node",
-    fileParallelism: false,
-    setupFiles: ["./src/test/setup.ts"],
-    env: {
-      DATABASE_URL:
-        "postgresql://postgres:postgres@localhost:5433/the_road_to_next_test",
-    },
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "unit",
+          include: ["src/**/*.test.ts"],
+          exclude: ["src/**/*.integration.test.ts"],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "integration",
+          include: ["src/**/*.integration.test.ts"],
+          fileParallelism: false,
+          setupFiles: ["./src/test/setup.ts"],
+          env: {
+            DATABASE_URL:
+              "postgresql://postgres:postgres@localhost:5433/the_road_to_next_test",
+          },
+        },
+      },
+    ],
   },
 });
